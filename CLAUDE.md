@@ -19,7 +19,7 @@ Diğer oyunların dokümanlarını okuma, gerekmez.
 
 - Açık bir tasarım kararını tek başına verme. Önerini seçenekleriyle sun, onay bekle. Açık kararlar ana dokümanın 13. bölümündedir.
 - Karakter tasarlama. Çizimleri proje sahibi verecek, gelene kadar boş kutu kullan.
-- Bir oyun üzerinde çalışırken yalnızca `src/games/<oyun>/`, `test/<oyun>.test.js` ve `src/games/index.js` içindeki kendi kayıt satırın değişir.
+- Bir oyun üzerinde çalışırken yalnızca `src/games/<oyun>/`, `test/<oyun>.test.js`, `src/games/index.js` içindeki kendi kayıt satırın ve oyunun kendi dokümanı değişir.
 - `src/core/` içinde değişiklik gerekiyorsa önce kullanıcıya nedenini söyle ve onay al.
 - Yorum satırı yazma, adlar kendini anlatsın. Yalnızca silinirse hataya yol açacak, koddan anlaşılmayan bir neden varsa kendi satırında `// WHY: ...` kullan (İngilizce, en fazla 100 karakter, dosya başına en fazla 2). `npm run lint` ve `node --test` bunu denetler.
 - Harici kütüphane, resim, font veya ses dosyası ekleme.
