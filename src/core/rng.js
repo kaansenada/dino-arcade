@@ -1,4 +1,3 @@
-// mulberry32: small seeded generator, so a game can be replayed in tests.
 export function createRng(seed) {
   let state = seed >>> 0;
   return () => {

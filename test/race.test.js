@@ -15,7 +15,6 @@ function create({ seed = 1, onCloseCall } = {}) {
   return new RaceRules({ rng: createRng(seed), onCloseCall });
 }
 
-// One wave at the given column. The next one enters far behind it.
 function place(rules, column, blocked, lane = 1) {
   rules.waves = [{ index: 0, column, blocked, passed: false, closeCall: false }];
   rules.lane = lane;
@@ -24,7 +23,6 @@ function place(rules, column, blocked, lane = 1) {
 const openLanes = (wave) => LANES.filter((lane) => !wave.blocked.includes(lane));
 const nextWave = (rules) => rules.waves.find((wave) => !wave.passed);
 
-// Moves column by column, always in an open lane, until enough waves have entered.
 function collectWaves(count, seed) {
   const rules = create({ seed });
   const waves = [];
@@ -101,7 +99,6 @@ test("with gas held all along, a careful player gets past the top speed", () => 
   const rules = create({ seed: 3 });
   while (rules.passed < 600) {
     const open = openLanes(nextWave(rules));
-    // Only in the free stretch after a wave, one lane per step.
     if (!open.includes(rules.lane)) rules.move(Math.sign(open[0] - rules.lane));
     rules.update(DT, true);
     assert.equal(rules.crashed, false, `wave ${rules.passed}`);
@@ -127,7 +124,7 @@ test("the edge lanes stop the dino", () => {
 test("hitting a wave from behind the gap ends the run at contact", () => {
   const rules = create();
   place(rules, 8, [1]);
-  rules.step(); // touching, not overlapping
+  rules.step();
   assert.equal(rules.crashed, false);
   rules.step();
   assert.equal(rules.crashed, true);
@@ -163,7 +160,7 @@ test("after a crash nothing moves or scores", () => {
 
 test("a wave gives 10 points when its last column is behind the dino", () => {
   const rules = create();
-  for (let i = 0; i < 120; i++) rules.update(DT, false); // past the gas grace
+  for (let i = 0; i < 120; i++) rules.update(DT, false);
   place(rules, 1, [0]);
   rules.update(1 / 10, false);
   assert.equal(rules.score, 0);
@@ -174,13 +171,12 @@ test("a wave gives 10 points when its last column is behind the dino", () => {
   assert.equal(rules.score, 10);
 });
 
-// Points for the first two waves; gas(rules) says whether gas is down.
 function pointsWithGas(gas) {
   const rules = create();
   const points = [];
   while (points.length < 2) {
     const before = rules.score;
-    rules.lane = openLanes(nextWave(rules))[0]; // no close calls
+    rules.lane = openLanes(nextWave(rules))[0];
     rules.update(DT, gas(rules));
     if (rules.score > before) points.push(rules.score - before);
   }
@@ -198,7 +194,7 @@ test("15 points only if gas was held for the whole wave", () => {
       return false;
     }
     return true;
-  }), [15, 10]); // one step is enough to lose it
+  }), [15, 10]);
 });
 
 test("the first wave forgives 1 second without gas at the start", () => {
@@ -211,7 +207,6 @@ test("the first wave forgives 1 second without gas at the start", () => {
 });
 
 test("close call: leaving a lane with 3 or fewer free columns ahead", () => {
-  // The dino's front is column 6, so column 10 leaves 7, 8 and 9 free.
   for (const [column, score] of [[11, 0], [10, 5], [7, 5]]) {
     let calls = 0;
     const rules = create({ onCloseCall: () => calls++ });
@@ -288,13 +283,11 @@ test("game: a crash blinks the dino 3 times, then the game is over", () => {
     visible = now;
   }
   assert.equal(blinks, 3);
-  assert.equal(visible, true); // stays on screen behind the result box
+  assert.equal(visible, true);
   assert.equal(game.isOver, true);
   assert.equal(game.score, score);
   assert.ok(Math.abs(steps * DT - config.CRASH_TIME) < 0.05);
 });
-
-// ---- Drawing ----
 
 function recorder({ scale = 1, view = { left: 0, right: 0, top: 0, bottom: 0 } } = {}) {
   return {

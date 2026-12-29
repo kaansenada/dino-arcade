@@ -1,5 +1,4 @@
 const NO_NETWORK = "net::ERR_INTERNET_DISCONNECTED";
-// Also happens for a mistyped address, so this one needs the check.
 const NAME_NOT_RESOLVED = "net::ERR_NAME_NOT_RESOLVED";
 
 function isWebUrl(url) {
@@ -26,7 +25,6 @@ function isMainPage({ frameId, documentLifecycle }) {
 }
 
 export function createRedirect({ check, open }) {
-  // Tabs with a running check. An entry lives only as long as its check.
   const running = new Map();
 
   async function isOffline(tabId, url) {
@@ -42,8 +40,7 @@ export function createRedirect({ check, open }) {
 
   return {
     navigationStarted(details) {
-      // The same address again is usually Chrome reloading its own error page,
-      // about 1 s after the failure. That must not stop the check.
+      // WHY: Chrome reloads its own error page after about 1 s; that must not stop the check.
       if (isMainPage(details) && running.get(details.tabId)?.url !== details.url) {
         running.delete(details.tabId);
       }
@@ -61,9 +58,7 @@ export function createRedirect({ check, open }) {
         if (error === NO_NETWORK) running.delete(tabId);
         else if (!(await isOffline(tabId, url))) return;
         await open(tabId, url);
-      } catch {
-        // The tab may be gone by now; there is nothing left to do.
-      }
+      } catch {}
     },
   };
 }

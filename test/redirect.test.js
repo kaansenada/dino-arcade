@@ -68,8 +68,6 @@ test("a newer navigation in the tab wins over a running check", async () => {
   assert.deepEqual(opened, []);
 });
 
-// Chrome reloads its own error page about 1 s after a failure and reports the
-// failed reload as ERR_ABORTED.
 test("Chrome reloading its error page does not cancel the check", async () => {
   const { redirect, opened, checks } = setup({ online: "pending" });
   const failed = redirect.navigationFailed(unresolved);

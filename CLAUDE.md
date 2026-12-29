@@ -21,6 +21,7 @@ Diğer oyunların dokümanlarını okuma, gerekmez.
 - Karakter tasarlama. Çizimleri proje sahibi verecek, gelene kadar boş kutu kullan.
 - Bir oyun üzerinde çalışırken yalnızca `src/games/<oyun>/`, `test/<oyun>.test.js` ve `src/games/index.js` içindeki kendi kayıt satırın değişir.
 - `src/core/` içinde değişiklik gerekiyorsa önce kullanıcıya nedenini söyle ve onay al.
+- Yorum satırı yazma, adlar kendini anlatsın. Yalnızca silinirse hataya yol açacak, koddan anlaşılmayan bir neden varsa kendi satırında `// WHY: ...` kullan (İngilizce, en fazla 100 karakter, dosya başına en fazla 2). `npm run lint` ve `node --test` bunu denetler.
 - Harici kütüphane, resim, font veya ses dosyası ekleme.
 - Oyun kuralları çizimden ayrı durur ve `node --test` ile test edilir.
 - Bir karar değişirse aynı commit'te ilgili dokümanı da güncelle.

@@ -6,21 +6,21 @@ const DIRECTIONS = {
   left: { x: -1, y: 0, opposite: "right" },
   right: { x: 1, y: 0, opposite: "left" },
 };
-const EPSILON = 1e-6; // steps of 1/60 don't add up exactly
+const EPSILON = 1e-6;
 
 const same = (a, b) => a.x === b.x && a.y === b.y;
 
 export class SnakeRules {
-  herd = []; // { x, y, dir }, leader first; dir is the way the dino walked in
+  herd = [];
   fruit = null;
-  bonus = null; // { x, y, age }
+  bonus = null;
   score = 0;
   eaten = 0;
   over = false;
 
   #rng;
   #turns = [];
-  #progress = 0; // part of the next move that has passed
+  #progress = 0;
 
   constructor({ rng, columns = config.COLUMNS, rows = config.ROWS }) {
     this.#rng = rng;
@@ -63,7 +63,6 @@ export class SnakeRules {
     if (this.bonus.age >= config.BONUS_LIFE - EPSILON) this.bonus = null;
   }
 
-  // One move of the whole herd.
   step() {
     const [leader] = this.herd;
     const dir = this.#turns.shift() ?? leader.dir;
@@ -73,7 +72,6 @@ export class SnakeRules {
       dir,
     };
     const eats = same(next, this.fruit);
-    // The tail leaves its cell in this same move, unless the herd grows.
     const staying = eats ? this.herd : this.herd.slice(0, -1);
     if (staying.some((dino) => same(dino, next))) {
       this.over = true;
@@ -104,7 +102,7 @@ export class SnakeRules {
   #placeFruit() {
     let cell = this.#emptyCell([...this.herd, this.bonus]);
     if (!cell) {
-      cell = this.#emptyCell(this.herd); // the bonus has the last one
+      cell = this.#emptyCell(this.herd);
       this.bonus = null;
     }
     this.fruit = cell;

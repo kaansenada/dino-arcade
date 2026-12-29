@@ -53,8 +53,6 @@ function over(score = 0, options) {
   return all;
 }
 
-// menu
-
 test("left and right move the selection and stop at the ends", () => {
   const { flow } = setup();
   assert.equal(flow.state, "menu");
@@ -109,8 +107,6 @@ test("start works only in the menu and only for a known game", () => {
   ended.start(2);
   assert.equal(ended.state, "over");
 });
-
-// pause
 
 test("only a playing flow updates the game", () => {
   const { flow } = playing();
@@ -190,8 +186,6 @@ test("pause() changes nothing in the menu or after game over", () => {
   assert.equal(ended.state, "over");
 });
 
-// over
-
 test("Space after game over waits 0.5 s, then starts a new game", () => {
   const { flow, rngs } = over();
   const { game } = flow.current;
@@ -262,8 +256,6 @@ test("enter in the menu does nothing", () => {
   assert.equal(flow.state, "menu");
 });
 
-// record
-
 test("passing the record blinks for 1.5 s, once per game", () => {
   const { flow } = playing({ records: { a: 100 } });
   assert.equal(flow.record, 100);
@@ -328,8 +320,6 @@ test("save() saves the record and is harmless in the menu", () => {
   assert.equal(scores.record("a"), 70);
   assert.equal(flow.state, "playing");
 });
-
-// other
 
 test("a notice disappears after 1 s of play", () => {
   const { flow } = playing();

@@ -1,9 +1,8 @@
 const FIXED_WIDTH = 320;
 const FIXED_HEIGHT = 400;
 const HUD_HEIGHT = 32;
-const BLOCK = 20; // game pixels per block; a whole block keeps the art sharp
+const BLOCK = 20;
 
-// width and height are physical pixels. Rectangles too; bleed is in game pixels.
 export function computeLayout(width, height, view) {
   return view?.fill ? fillLayout(width, height, view) : fixedLayout(width, height);
 }
@@ -13,7 +12,6 @@ function fixedLayout(width, height) {
   const scale = Math.max(1, Math.floor(Math.min(width / FIXED_WIDTH, height / totalHeight)));
   const w = FIXED_WIDTH * scale;
   const x = Math.floor((width - w) / 2);
-  // In a window that is too short, cut the bottom rather than the HUD.
   const y = Math.max(0, Math.floor((height - totalHeight * scale) / 2));
   const hud = { x, y, w, h: HUD_HEIGHT * scale };
   return {

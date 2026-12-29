@@ -6,9 +6,8 @@ function toScore(text) {
   return Number.isFinite(score) && score > 0 ? score : 0;
 }
 
-// getStorage is called on every access because reaching localStorage can itself throw.
 export function createScores(getStorage) {
-  const unsaved = new Map(); // values storage refused, kept until the page closes
+  const unsaved = new Map();
 
   function read(key) {
     try {
@@ -35,7 +34,6 @@ export function createScores(getStorage) {
   return {
     record,
     save(id, score) {
-      // record() reads storage again, so a higher record from another tab survives.
       if (score > record(id)) write(recordKey(id), String(score));
     },
     lastGame: () => unsaved.get(LAST_GAME) ?? read(LAST_GAME),

@@ -4,7 +4,6 @@ const ADDRESSES = [
 ];
 const LIMIT_MS = 3000;
 
-// Two addresses, so one being blocked does not look like an outage.
 export async function checkConnection(fetchFn = fetch) {
   const controller = new AbortController();
   const options = {
@@ -36,7 +35,6 @@ export function createWatch({ check, isOnline, onChange }) {
   let issued = 0;
   let applied = 0;
 
-  // Results can arrive out of order; one older than the last applied is stale.
   function apply(id, next) {
     if (id < applied) return;
     applied = id;
@@ -55,9 +53,7 @@ export function createWatch({ check, isOnline, onChange }) {
       let result = false;
       try {
         result = await check();
-      } catch {
-        // A check that breaks proves no connection.
-      }
+      } catch {}
       apply(id, result);
     },
     offline() {

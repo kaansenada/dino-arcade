@@ -2,9 +2,9 @@ import { drawPlaceholder } from "../../core/dino.js";
 import { strings } from "../../strings.js";
 
 const BOX = 32;
-const SPEED = 120; // px per second
+const SPEED = 120;
 const DEFAULT_VIEW = { width: 320, height: 400 };
-const EPSILON = 1e-6; // sixty steps of 1/60 don't add up to exactly 1
+const EPSILON = 1e-6;
 
 export function createDemo({ id, title, view }) {
   const meta = view ? { id, title, view } : { id, title };

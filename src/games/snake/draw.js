@@ -1,14 +1,10 @@
 import { drawPlaceholder } from "../../core/dino.js";
 import { CELL } from "./config.js";
 
-// Plain boxes until the owner's drawings arrive: the leader is filled, the
-// herd is hollow, the fruit is small and filled, the bonus is a box in a box.
-
-const GAP = 1; // around a dino, so neighbours stay apart but look closed
+const GAP = 1;
 const DINO = CELL - 2 * GAP;
 const MOUTH = 6;
 
-// Where the open mouth is cut out of the leader's box.
 const MOUTHS = {
   up: [(DINO - MOUTH) / 2, 0],
   down: [(DINO - MOUTH) / 2, DINO - MOUTH],
@@ -49,7 +45,6 @@ function drawBonus(g, theme, { x, y }) {
   g.fillRect(x * CELL + 5, y * CELL + 5, 6, 6);
 }
 
-// Dashed, because the edges can be walked through.
 function drawFrame(g, theme, width, height) {
   g.fillStyle = theme.muted;
   for (let x = 2; x < width; x += 8) {

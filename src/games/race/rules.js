@@ -1,9 +1,8 @@
 import * as config from "./config.js";
 
-const EPSILON = 1e-6; // steps of 1/60 don't add up exactly
+const EPSILON = 1e-6;
 const DINO_FRONT = config.DINO_COLUMN + config.LENGTH - 1;
 
-// Speed while wave number `index` is the next one to pass.
 export function speedFor(index) {
   return Math.min(config.MAX_SPEED, config.START_SPEED + index * config.SPEED_GAIN);
 }
@@ -13,19 +12,19 @@ export function gapFor(speed) {
 }
 
 export class RaceRules {
-  lane = 1; // 0 is the top one
-  waves = []; // { index, column, blocked, passed, closeCall }, nearest first
-  distance = 0; // columns
+  lane = 1;
+  waves = [];
+  distance = 0;
   passed = 0;
   score = 0;
   crashed = false;
 
   #rng;
   #onCloseCall;
-  #progress = 0; // part of the next column that has passed
-  #time = 0; // seconds
-  #fullGas = true; // gas has been down since the last wave was passed
-  #onlyOpen = null; // the single open lane of the newest wave
+  #progress = 0;
+  #time = 0;
+  #fullGas = true;
+  #onlyOpen = null;
   #onlyOpenCount = 0;
 
   constructor({ rng, onCloseCall = () => {} }) {
@@ -38,7 +37,6 @@ export class RaceRules {
     return speedFor(this.passed);
   }
 
-  // -1 is up, 1 is down.
   move(by) {
     const to = this.lane + by;
     if (this.crashed || to < 0 || to >= config.LANES) return;
@@ -59,14 +57,12 @@ export class RaceRules {
     this.#time += dt;
     if (!gas && this.#time > config.GAS_GRACE + EPSILON) this.#fullGas = false;
     this.#progress += dt * this.speed * (gas ? config.GAS : 1);
-    // Column by column, so that no speed can jump through an obstacle.
     while (this.#progress >= 1 - EPSILON && !this.crashed) {
       this.#progress = Math.max(0, this.#progress - 1);
       this.step(gas);
     }
   }
 
-  // The road moves by one column.
   step(gas = false) {
     this.distance++;
     for (const wave of this.waves) wave.column--;

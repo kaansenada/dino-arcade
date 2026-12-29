@@ -13,7 +13,6 @@ const ACTIONS = new Map([
 ]);
 
 export function actionFor(event) {
-  // Ctrl+R, Ctrl+W and the like belong to the browser.
   if (event.ctrlKey || event.altKey || event.metaKey) return null;
   return ACTIONS.get(event.code) ?? null;
 }
@@ -21,7 +20,7 @@ export function actionFor(event) {
 export function createInput() {
   const held = new Set();
   let queue = [];
-  let pressed = null; // the press delivered to the current step
+  let pressed = null;
 
   return {
     keyDown(action, repeat) {

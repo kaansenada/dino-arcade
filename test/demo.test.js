@@ -33,7 +33,6 @@ test("the same input gives the same score", () => {
 });
 
 test("holding a direction ends the game at the edge", () => {
-  // 144 px to the side and 184 px up or down, at 2 px a step.
   assert.equal(stepsUntilOver(create(), holding("left")), 72);
   assert.equal(stepsUntilOver(create(), holding("right")), 72);
   assert.equal(stepsUntilOver(create(), holding("up")), 92);

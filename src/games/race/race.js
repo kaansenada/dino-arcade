@@ -8,12 +8,12 @@ export const meta = {
   view: { width: config.COLUMNS * config.BLOCK, height: config.ROWS * config.BLOCK, fill: true },
 };
 
-const EPSILON = 1e-6; // steps of 1/60 don't add up exactly
+const EPSILON = 1e-6;
 const BLINK_TIME = config.CRASH_TIME / config.CRASH_BLINKS;
 
 export class RaceGame {
   rules;
-  #crashAge = 0; // seconds
+  #crashAge = 0;
 
   constructor({ rng, notify }) {
     this.rules = new RaceRules({ rng, onCloseCall: () => notify(config.CLOSE_NOTICE) });
@@ -30,7 +30,6 @@ export class RaceGame {
   }
 
   draw(g, theme) {
-    // Each blink is a hidden half, then a visible half.
     const hidden = this.rules.crashed && !this.isOver
       && (this.#crashAge + EPSILON) % BLINK_TIME < BLINK_TIME / 2;
     drawRace(g, theme, this.rules, { dinoVisible: !hidden });

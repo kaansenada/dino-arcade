@@ -12,7 +12,7 @@ test("fixed view: largest whole scale, centered, no bleed", () => {
   assert.deepEqual(l.hud, { x: 640, y: 43, w: 640, h: 64 });
   assert.deepEqual(l.field, { x: 640, y: 107, w: 640, h: 800 });
   assert.deepEqual(l.bleed, { left: 0, right: 0, top: 0, bottom: 0 });
-  assert.equal(computeLayout(1920, 917).scale, 2); // 1536x734 at 125%
+  assert.equal(computeLayout(1920, 917).scale, 2);
   assert.equal(computeLayout(300, 300).scale, 1);
 });
 
@@ -26,8 +26,8 @@ test("fill view: field at the right edge, centered below the HUD", () => {
 test("fill view: sharp blocks, and bleed reaches the window edges", () => {
   for (const [w, h] of [[800, 900], [1920, 950], [3440, 1300]]) {
     const { scale, hud, field, bleed } = computeLayout(w, h, race);
-    assert.ok(Number.isInteger(Math.round(scale * 20 * 1e6) / 1e6)); // sharp blocks
-    assert.equal(field.x + field.w, w); // spare width on the left
+    assert.ok(Number.isInteger(Math.round(scale * 20 * 1e6) / 1e6));
+    assert.equal(field.x + field.w, w);
     assert.equal(bleed.right, 0);
     assert.ok(Math.abs(bleed.left * scale - field.x) < 1e-6);
     assert.ok(Math.abs(field.y - bleed.top * scale - hud.h) < 1e-6);

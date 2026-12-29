@@ -91,7 +91,6 @@ test("the default fetch is called without a foreign receiver", async (t) => {
   const receivers = [];
   t.mock.method(globalThis, "fetch", async function () { receivers.push(this); });
   assert.equal(await checkConnection(), true);
-  // Browsers throw "Illegal invocation" for any other receiver.
   assert.ok(receivers.every((self) => self === undefined || self === globalThis));
 });
 

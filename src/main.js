@@ -28,8 +28,6 @@ const flow = new Flow({
   createRng: () => createRng(Math.floor(Math.random() * 2 ** 32)),
 });
 
-// ---- Screen ----
-
 const pad = (score) => String(score).padStart(5, "0");
 
 function setText(node, text) {
@@ -40,7 +38,7 @@ const cards = games.map(({ meta }, index) => {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "card";
-  card.tabIndex = -1; // the arrow keys move the selection
+  card.tabIndex = -1;
   const art = document.createElement("span");
   art.className = "art";
   const name = document.createElement("span");
@@ -68,7 +66,6 @@ function resize() {
   layout = computeLayout(width, height, flow.current?.meta.view);
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
-  // Exact size: stretching the canvas by even one pixel would blur it.
   canvas.style.width = `${width / ratio}px`;
   canvas.style.height = `${height / ratio}px`;
 
@@ -82,7 +79,7 @@ function resize() {
   set("--hud-h", hud.h);
   set("--hud-right", width - hud.x - hud.w);
   set("--area-y", field.y);
-  set("--area-h", Math.min(field.h, height - field.y)); // the visible part
+  set("--area-h", Math.min(field.h, height - field.y));
 }
 
 function drawField() {
@@ -149,23 +146,19 @@ function drawPage() {
   }
 }
 
-// ---- Keys ----
-
 let seenState = flow.state;
 let seenGame = flow.current;
 
-// Keys belong to the moment they were pressed in: a new screen starts clean.
-// Only the end of the countdown keeps them, so a held key works at once.
 function afterChange() {
   if (flow.state === seenState && flow.current === seenGame) return;
   const resumed = seenState === "countdown" && flow.state === "playing";
   if (!resumed) input.clear();
   if (flow.current !== seenGame) resize();
   if (autoReturning && flow.started) {
-    // The site is still loading, but a started game must not be cut off.
     autoReturning = false;
+    // WHY: stop() also aborts a running connection check, so a new one has to start.
     window.stop();
-    watch.poll(); // stop() also ends a check that is under way
+    watch.poll();
   }
   seenState = flow.state;
   seenGame = flow.current;
@@ -184,7 +177,7 @@ addEventListener("keydown", (event) => {
 });
 
 addEventListener("keyup", (event) => {
-  // Read the code alone: Ctrl may have gone down since the key was pressed.
+  // WHY: with Ctrl now down, passing the whole event would leave the key stuck.
   const action = actionFor({ code: event.code });
   if (action) input.keyUp(action);
 });
@@ -201,8 +194,6 @@ document.addEventListener("visibilitychange", () => {
 });
 addEventListener("pagehide", () => flow.save());
 addEventListener("resize", resize);
-
-// ---- Way back to the site ----
 
 let autoReturning = false;
 let watch = null;
@@ -232,14 +223,12 @@ if (target) {
   watch.poll();
 }
 
-// ---- Loop ----
-
 let last = performance.now();
 
 function frame(now) {
   const steps = stepper.advance(Math.max(0, now - last) / 1000);
   last = now;
-  if (devicePixelRatio !== ratio) resize(); // moved to another monitor
+  if (devicePixelRatio !== ratio) resize();
   for (let i = 0; i < steps; i++) {
     input.beginStep();
     flow.update(STEP, input);

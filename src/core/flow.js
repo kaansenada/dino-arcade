@@ -2,7 +2,7 @@ const LOCK_TIME = 0.5;
 const COUNT_TIME = 0.5;
 const BLINK_TIME = 1.5;
 const NOTICE_TIME = 1;
-const EPSILON = 1e-6; // steps of 1/60 don't add up exactly
+const EPSILON = 1e-6;
 
 function countDown(time, dt) {
   const left = time - dt;
@@ -18,7 +18,7 @@ export class Flow {
   record = 0;
   notice = null;
   count = null;
-  result = null; // set on game over
+  result = null;
   onReturn = () => {};
 
   #games;
@@ -77,7 +77,6 @@ export class Flow {
         this.#updateCountdown(dt);
         break;
       case "playing":
-        // First, so that a notice sent in this step gets its full time.
         this.#updateEffects(dt);
         this.#updateGame(dt, input);
         break;

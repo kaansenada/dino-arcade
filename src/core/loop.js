@@ -1,6 +1,6 @@
 export const STEP = 1 / 60;
 const MAX_CATCH_UP = 0.1;
-const EPSILON = 1e-9; // rounding must not drop a step
+const EPSILON = 1e-9;
 
 export function createStepper() {
   let pending = 0;

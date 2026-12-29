@@ -11,7 +11,6 @@ function create({ columns = 20, rows = 25, seed = 1 } = {}) {
   return new SnakeRules({ rng: createRng(seed), columns, rows });
 }
 
-// Leader first. Fruit goes to a corner, out of the way, unless given.
 function place(rules, cells, { dir = "right", fruit = { x: 0, y: 0 }, bonus = null } = {}) {
   rules.herd = cells.map(([x, y]) => ({ x, y, dir }));
   rules.fruit = fruit;
@@ -49,11 +48,11 @@ test("a quick up, left is handled as two turns", () => {
 test("the herd cannot reverse, not even with quick turns", () => {
   const rules = create();
   rules.fruit = { x: 0, y: 0 };
-  rules.press("left"); // against the current direction
+  rules.press("left");
   rules.step();
   assert.deepEqual(cellsOf(rules)[0], [12, 12]);
   rules.press("up");
-  rules.press("down"); // against the queued turn
+  rules.press("down");
   rules.step();
   rules.step();
   assert.deepEqual(cellsOf(rules)[0], [12, 10]);
@@ -99,7 +98,7 @@ test("hitting the herd across the edge ends the game", () => {
   const before = cellsOf(rules);
   rules.step();
   assert.equal(rules.over, true);
-  assert.deepEqual(cellsOf(rules), before); // frozen as it was
+  assert.deepEqual(cellsOf(rules), before);
 });
 
 test("entering the cell the tail leaves is safe", () => {
@@ -154,7 +153,6 @@ test("a new bonus replaces the old one", () => {
 
 test("the fruit takes the last empty cell from the bonus", () => {
   const rules = create({ columns: 3, rows: 2 });
-  // After this fruit only the bonus cell is free.
   place(rules, [[1, 0], [0, 0], [0, 1], [1, 1]], {
     fruit: { x: 2, y: 0 },
     bonus: { x: 2, y: 1, age: 0 },
@@ -174,7 +172,6 @@ test("no bonus appears when there is no empty cell for it", () => {
 });
 
 test("filling the area gives 500 and leaves 4 dinos, over and over", () => {
-  // On a 5x5 area "4 right, 1 down" visits every cell and closes on itself.
   const rules = create({ columns: 5, rows: 5 });
   place(rules, [[3, 0], [2, 0], [1, 0], [0, 0]], { fruit: { x: 4, y: 4 } });
   let fills = 0;
@@ -268,7 +265,6 @@ test("the game moves 4 cells in the first second and takes key presses", () => {
   }
   assert.equal(moves, 4);
 
-  // Turning into itself: up, left, down needs a herd of 5 or more to be fatal.
   for (const action of ["up", "left", "down"]) {
     game.update(DT, { isDown: () => false, wasPressed: (a) => a === action });
     for (let i = 0; i < 15; i++) game.update(DT, none);

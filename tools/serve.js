@@ -1,4 +1,3 @@
-// Local server for trying the page without installing anything: node tools/serve.js
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, relative, sep } from "node:path";
