@@ -55,19 +55,22 @@ const cards = games.map(({ meta }, index) => {
   return { card, record };
 });
 
-setText(el("menu-title"), target ? strings.offline : strings.appName);
 setText(el("menu-hint"), strings.menuHint);
 setText(el("return"), strings.online);
 
 let layout;
+let ratio;
 
 function resize() {
-  const ratio = devicePixelRatio;
+  ratio = devicePixelRatio;
   const width = Math.round(innerWidth * ratio);
   const height = Math.round(innerHeight * ratio);
   layout = computeLayout(width, height, flow.current?.meta.view);
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
+  // Exact size: stretching the canvas by even one pixel would blur it.
+  canvas.style.width = `${width / ratio}px`;
+  canvas.style.height = `${height / ratio}px`;
 
   const css = document.documentElement.style;
   const set = (name, pixels) => css.setProperty(name, `${pixels / ratio}px`);
@@ -79,7 +82,7 @@ function resize() {
   set("--hud-h", hud.h);
   set("--hud-right", width - hud.x - hud.w);
   set("--area-y", field.y);
-  set("--area-h", field.h);
+  set("--area-h", Math.min(field.h, height - field.y)); // the visible part
 }
 
 function drawField() {
@@ -114,6 +117,7 @@ function drawPage() {
 
   el("menu").hidden = state !== "menu";
   if (state === "menu") {
+    setText(el("menu-title"), target && !flow.canReturn ? strings.offline : strings.appName);
     cards.forEach(({ card, record }, index) => {
       card.setAttribute("aria-current", String(index === flow.selected));
       setText(record, pad(scores.record(games[index].meta.id)));
@@ -157,6 +161,12 @@ function afterChange() {
   const resumed = seenState === "countdown" && flow.state === "playing";
   if (!resumed) input.clear();
   if (flow.current !== seenGame) resize();
+  if (autoReturning && flow.started) {
+    // The site is still loading, but a started game must not be cut off.
+    autoReturning = false;
+    window.stop();
+    watch.poll(); // stop() also ends a check that is under way
+  }
   seenState = flow.state;
   seenGame = flow.current;
 }
@@ -194,6 +204,9 @@ addEventListener("resize", resize);
 
 // ---- Way back to the site ----
 
+let autoReturning = false;
+let watch = null;
+
 function goBack() {
   flow.save();
   location.replace(target);
@@ -202,12 +215,15 @@ function goBack() {
 if (target) {
   flow.onReturn = goBack;
   el("return").addEventListener("click", goBack);
-  const watch = createWatch({
+  watch = createWatch({
     check: checkConnection,
     isOnline: () => navigator.onLine,
     onChange(connected) {
-      if (connected && !flow.started) goBack();
-      else flow.canReturn = connected;
+      flow.canReturn = connected;
+      if (connected && !flow.started) {
+        autoReturning = true;
+        goBack();
+      }
     },
   });
   addEventListener("online", () => watch.poll());
@@ -223,6 +239,7 @@ let last = performance.now();
 function frame(now) {
   const steps = stepper.advance(Math.max(0, now - last) / 1000);
   last = now;
+  if (devicePixelRatio !== ratio) resize(); // moved to another monitor
   for (let i = 0; i < steps; i++) {
     input.beginStep();
     flow.update(STEP, input);

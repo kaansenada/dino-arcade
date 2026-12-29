@@ -68,6 +68,40 @@ test("a newer navigation in the tab wins over a running check", async () => {
   assert.deepEqual(opened, []);
 });
 
+// Chrome reloads its own error page about 1 s after a failure and reports the
+// failed reload as ERR_ABORTED.
+test("Chrome reloading its error page does not cancel the check", async () => {
+  const { redirect, opened, checks } = setup({ online: "pending" });
+  const failed = redirect.navigationFailed(unresolved);
+  redirect.navigationStarted(base);
+  await redirect.navigationFailed({ ...base, error: "net::ERR_ABORTED" });
+  checks[0].resolve(false);
+  await failed;
+  assert.equal(checks.length, 1);
+  assert.deepEqual(opened, [[1, url]]);
+});
+
+test("a reload that succeeds during the check wins", async () => {
+  const { redirect, opened, checks } = setup({ online: "pending" });
+  const failed = redirect.navigationFailed(unresolved);
+  redirect.navigationStarted(base);
+  redirect.navigationCommitted(base);
+  checks[0].resolve(false);
+  await failed;
+  assert.deepEqual(opened, []);
+});
+
+test("a commit in a subframe or another tab does not cancel the check", async () => {
+  for (const change of [{ frameId: 5 }, { tabId: 2 }]) {
+    const { redirect, opened, checks } = setup({ online: "pending" });
+    const failed = redirect.navigationFailed(unresolved);
+    redirect.navigationCommitted({ ...base, ...change });
+    checks[0].resolve(false);
+    await failed;
+    assert.deepEqual(opened, [[1, url]]);
+  }
+});
+
 for (const [name, started] of [
   ["another tab", { tabId: 2, frameId: 0 }],
   ["a subframe", { tabId: 1, frameId: 5 }],

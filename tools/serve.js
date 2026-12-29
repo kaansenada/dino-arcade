@@ -1,7 +1,7 @@
 // Local server for trying the page without installing anything: node tools/serve.js
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -13,7 +13,7 @@ createServer(async (request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");
     const file = normalize(join(ROOT, pathname === "/" ? "index.html" : decodeURIComponent(pathname)));
     const type = TYPES[extname(file)];
-    if (!file.startsWith(ROOT) || file.includes(`${sep}.`) || !type) throw new Error("not served");
+    if (!file.startsWith(ROOT) || `${sep}${relative(ROOT, file)}`.includes(`${sep}.`) || !type) throw new Error("not served");
     const body = await readFile(file);
     response.writeHead(200, { "content-type": `${type}; charset=utf-8`, "cache-control": "no-store" });
     response.end(body);
