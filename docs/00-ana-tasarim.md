@@ -132,7 +132,7 @@ Chrome, eklentilerin kendi hata sayfasına müdahalesine izin vermez. Bu yüzden
   - `frameId === 0` (sayfanın kendisi, içindeki çerçeve değil)
   - adres `http` veya `https`
 - Arka plandaki sekmeler de dahildir, Chrome'un oyunu orada da çıkar (karar verildi).
-- **Bağlantı denetimi (öneri):** Yanlış yazılan adres de `ERR_NAME_NOT_RESOLVED` verir. Ayırmak için bilinen bir adrese küçük bir istek atılır. İstek başarılıysa internet vardır, oyun açılmaz. İstekte gidilmek istenen adres veya kullanıcı verisi bulunmaz. Chrome'un kendi denetiminin sonucu eklentilere açık olmadığı için bu yaklaşık bir eşdeğerdir, 1. adımda gerçek kesintiyle denenir. İstek aynı anda iki adrese gider (`www.gstatic.com/generate_204` ve `cp.cloudflare.com/generate_204`), biri yanıt verirse internet vardır. 3 saniyede yanıt gelmezse yok sayılır.
+- **Bağlantı denetimi (öneri):** Yanlış yazılan adres de `ERR_NAME_NOT_RESOLVED` verir. Ayırmak için bilinen bir adrese küçük bir istek atılır. İstek başarılıysa internet vardır, oyun açılmaz. İstekte gidilmek istenen adres veya kullanıcı verisi bulunmaz. Chrome'un kendi denetiminin sonucu eklentilere açık olmadığı için bu yaklaşık bir eşdeğerdir; 1. adımda gerçek kesintiyle denendi ve çalıştı. İstek aynı anda iki adrese gider (`www.gstatic.com/generate_204` ve `cp.cloudflare.com/generate_204`), biri yanıt verirse internet vardır. 3 saniyede yanıt gelmezse yok sayılır.
 - Denetim sürerken kullanıcı başka bir adrese giderse oyun açılmaz. Chrome kendi hata sayfasını yaklaşık 1 saniye sonra kendiliğinden yeniler, bu yenileme denetimi iptal etmez.
 - Gidilmek istenen adres `?target=` ile taşınır, dışarı gönderilmez. Sayfa, dönmeden önce adresin `http/https` olduğunu tekrar denetler.
 - Oyun sayfası `web_accessible_resources` içine eklenmez, siteler onu açamaz.
@@ -208,7 +208,7 @@ Her adım ayrı branch ve ayrı Claude Code oturumu. Her adımın sonunda çalı
 
 | # | Adım | Bitti sayılması için |
 |---|---|---|
-| 1 | İskelet | İnternet kapalıyken menü açılır, deneme oyunu oynanır, rekor saklanır, bağlantı gelince siteye dönülür |
+| 1 | İskelet (tamamlandı, gerçek kesintiyle denendi) | İnternet kapalıyken menü açılır, deneme oyunu oynanır, rekor saklanır, bağlantı gelince siteye dönülür |
 | 2 | Yılan | `01-yilan.md` kabul listesi |
 | 3 | Yarış | `02-yaris.md` kabul listesi |
 | 4 | Tırman | `03-tirman.md` kabul listesi |
