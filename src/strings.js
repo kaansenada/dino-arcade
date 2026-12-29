@@ -1,0 +1,16 @@
+export const strings = {
+  offline: "İnternet yok",
+  appName: "Dino Arcade",
+  menuHint: "A/D seç, Space başlat",
+  gameOver: "Oyun bitti",
+  newRecord: "Yeni rekor",
+  belowRecord: (n) => `Rekora ${n} kaldı`,
+  tiedRecord: "Rekora eşit",
+  overHint: "Space tekrar, Esc menü",
+  paused: "Duraklatıldı",
+  pausedHint: "Space devam, Esc menü",
+  online: "Bağlantı geldi",
+  returnHint: "Enter: siteye dön",
+  recordPrefix: "R",
+  demoNotice: "Deneme",
+};
