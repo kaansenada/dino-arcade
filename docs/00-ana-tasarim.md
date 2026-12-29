@@ -138,7 +138,7 @@ Chrome, eklentilerin kendi hata sayfasına müdahalesine izin vermez. Bu yüzden
 - Oyun sayfası `web_accessible_resources` içine eklenmez, siteler onu açamaz.
 - **Bağlantı uyarısı (karar verildi):** `online` olayında HUD'un sol üstünde altı çizili "Bağlantı geldi" yazısı çıkar, tıklanınca siteye dönülür. Oyun kesilmez, oyun başlatılmış sekmede kendiliğinden yönlendirme yapılmaz. Yeniden koparsa yazı gizlenir.
 - **Oyun başlatılmamış sekmeler (karar verildi):** O sekmede hiç oyun başlatılmadıysa, internet gelince sayfa kendiliğinden gidilmek istenen adrese döner. Bir kez oyun başlatıldıysa, menüye dönülmüş olsa bile yalnızca "Bağlantı geldi" yazısı çıkar.
-- **İnternetin geldiğini anlama (öneri):** `online` olayı yalnızca ağa bağlanıldığını gösterir. Bu yüzden yukarıdaki bağlantı denetimi başarılı olunca internet gelmiş sayılır. Denetim `online` olayında ve dönülecek adres varken 15 saniyede bir yapılır.
+- **İnternetin geldiğini anlama (öneri):** `online` olayı yalnızca ağa bağlanıldığını gösterir. Bu yüzden yukarıdaki bağlantı denetimi başarılı olunca internet gelmiş sayılır. Denetim, dönülecek adres varken sayfa açılınca, `online` olayında ve 15 saniyede bir yapılır.
 - Oyun bitince skor kutusuna "Enter: siteye dön" satırı eklenir. Enter oyun sürerken çalışmaz. Dönülecek adres yoksa uyarı da satır da görünmez.
 
 **Bilinen sınır:** Yarıda kalan form gönderimi geri gelmez, yalnızca adres açılır.
@@ -195,7 +195,7 @@ export class SnakeGame {
 
 ## 11. Geliştirme ve test
 
-- Oyunlar eklenti yüklemeden, yerel bir sunucuda `index.html` açılarak denenir (`npx serve` ya da IDE'nin sunucusu). Dosyaya çift tıklamak yetmez, JavaScript modülleri `file://` üzerinden çalışmaz.
+- Oyunlar eklenti yüklemeden, yerel bir sunucuda `index.html` açılarak denenir (`node tools/serve.js`, adres `http://localhost:5173`). Dosyaya çift tıklamak yetmez, JavaScript modülleri `file://` üzerinden çalışmaz.
 - `index.html?game=snake` doğrudan oyunu açar.
 - Kurallar `node --test` ile test edilir.
 - Eklenti denemesi: `chrome://extensions` > Geliştirici modu > Paketlenmemiş öğe yükle, sonra bilgisayarın internetini kapat. DevTools'un "Offline" seçeneği aynı şey olmayabilir, son denemeyi gerçek kesintiyle yap.
@@ -212,7 +212,7 @@ Her adım ayrı branch ve ayrı Claude Code oturumu. Her adımın sonunda çalı
 | 2 | Yılan (oynanabilir, çizimler bekleniyor) | `01-yilan.md` kabul listesi |
 | 3 | Yarış (oynanabilir, çizimler bekleniyor) | `02-yaris.md` kabul listesi |
 | 4 | Tırman (oynanabilir, çizimler bekleniyor) | `03-tirman.md` kabul listesi |
-| 5 | Rötuş | Koyu mod, kutlama, ikon ve README tamam, üç oyun birlikte denendi |
+| 5 | Rötuş (ikon dışında tamam) | Koyu mod, kutlama, ikon ve README tamam, üç oyun birlikte denendi |
 
 Yeni oturum için örnek komut: `docs/00-ana-tasarim.md ve docs/01-yilan.md dosyalarını oku, 2. adımı yap.`
 
@@ -228,6 +228,7 @@ Agent bunlara kendisi karar vermez. Sırası gelince önerisini seçenekleriyle 
 - [x] Lisans: MIT
 - [x] Yayın sırası: önce GitHub, oyunlar oturunca Chrome Web Mağazası
 - [ ] Karakter ve nesne çizimleri: proje sahibi verecek
+- [ ] Eklenti ikonu: ertelendi. Chrome ikon için PNG ister, bu yüzden resim dosyası yasağına istisna gerekir
 
 **Oyunlar:** 01, 02 ve 03 numaralı dokümanlardaki kural, puan ve hız ayrıntılarının çoğu öneridir. Her oyuna başlamadan önce proje sahibiyle gözden geçirilir. Özellikle:
 - [x] Yarış: gaz tuşu kalıyor, 15 puan için dalga boyunca basılı tutulur
