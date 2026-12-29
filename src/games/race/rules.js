@@ -8,7 +8,7 @@ export function speedFor(index) {
 }
 
 export function gapFor(speed) {
-  return Math.max(config.MIN_GAP, Math.ceil(config.GAP_BASE + config.GAP_GAIN * speed));
+  return Math.ceil(config.GAP_BASE + config.GAP_GAIN * speed);
 }
 
 export class RaceRules {

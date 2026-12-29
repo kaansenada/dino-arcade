@@ -16,7 +16,6 @@ export const SPEED_GAIN = 0.05;
 export const MAX_SPEED = 20;
 export const GAS = 1.3;
 
-export const MIN_GAP = 8;
 export const GAP_BASE = 4;
 export const GAP_GAIN = 0.35;
 

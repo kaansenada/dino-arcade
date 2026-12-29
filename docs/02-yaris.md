@@ -37,7 +37,7 @@ Eski "Tetris çakması" el konsollarındaki araba oyunu. Araba yerine dino koşa
 ## Engeller
 
 - Engeller dalga halinde gelir. Her dalga 1 veya 2 şeridi kapatır, **en az bir şerit her zaman açıktır**.
-- İki dalga arasındaki boş sütun: `max(8, ceil(4 + 0.35 * hız))`. Hız arttıkça aralık açılır, böylece tepki süresi korunur.
+- İki dalga arasındaki boş sütun: `ceil(4 + 0.35 * hız)`, başlangıç hızında 8. Hız arttıkça aralık açılır, böylece tepki süresi korunur.
 - Aynı şerit art arda en fazla 3 dalgada tek açık şerit olabilir.
 - Başta tek şeritli dalgalar ağırlıktadır. İki şeritli dalga oranı 100 dalgada %30'dan %70'e çıkar ve orada kalır.
 
