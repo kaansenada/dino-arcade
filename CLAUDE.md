@@ -28,6 +28,7 @@ Diğer oyunların dokümanlarını okuma, gerekmez.
 
 ## Çalışma şekli
 
-- Ana konuşma koordinatördür, kodu kendisi yazmaz. İşi görevlere böler, planı onaya sunar, sonra her görevi ayrı bir subagent'a verir.
+- Şunlardan önce planını sun ve onay bekle: açık bir tasarım kararı, `src/core/` değişikliği, silme, push, birleştirme, sürüm yayınlama ve depo ayarları. Bunlar ya ortak kodu etkiler ya da zor geri alınır. İstenen işin geri alınabilir adımlarına onay beklemeden devam et.
+- İşi ana konuşmada kendin yap. Subagent'ı yalnızca birbirinden bağımsız ve büyük parçalar için kullan, örneğin iki oyunda ayrı ayrı yapılacak kapsamlı işler. Birkaç dosyalık düzenleme, doküman yazımı ve kontrol ana konuşmada kalır, çünkü her subagent projeyi baştan okur.
 - Subagent'a yalnızca kendi görevi için gerekenler verilir: ne yapacağı, hangi dosyalara dokunacağı, hangi dokümanı okuyacağı ve işin ne zaman bitmiş sayılacağı.
-- Koordinatör her görevin sonucunu, değişiklikleri okuyup testleri çalıştırarak kontrol eder. Sorun varsa subagent'a düzelttirir, sonra sıradaki göreve geçer.
+- Subagent'ın değişikliklerini okuyup testleri çalıştırarak kontrol et, küçük sorunları kendin düzelt.
