@@ -12,9 +12,8 @@ export const LENGTH = 4; // columns
 export const HEIGHT = 3; // rows
 export const DINO_COLUMN = 3;
 
-export const START_SPEED = 8; // columns per second
-export const SPEED_GAIN = 0.5;
-export const SPEED_EVERY = 10; // waves
+export const START_SPEED = 10; // columns per second
+export const SPEED_GAIN = 0.05; // per wave, so the top comes at 200 waves
 export const MAX_SPEED = 20;
 export const GAS = 1.3; // times the speed
 
@@ -31,6 +30,7 @@ export const MAX_SAME_OPEN = 3; // waves in a row with the same single open lane
 
 export const WAVE_POINTS = 10;
 export const GAS_WAVE_POINTS = 15;
+export const GAS_GRACE = 1; // seconds at the start in which gas may still be up
 export const CLOSE_POINTS = 5;
 export const CLOSE_RANGE = 3; // free columns
 

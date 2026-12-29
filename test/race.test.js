@@ -74,17 +74,17 @@ test("waves that block two lanes go from 30% to 70% in 100 waves", () => {
   assert.ok(Math.abs(late / 15000 - 0.7) < 0.02, `${late / 15000}`);
 });
 
-test("speed: 8 at first, +0.5 every 10 waves, 20 at most", () => {
-  assert.equal(speedFor(0), 8);
-  assert.equal(speedFor(9), 8);
-  assert.equal(speedFor(10), 8.5);
-  assert.equal(speedFor(239), 19.5);
-  assert.equal(speedFor(240), 20);
+test("speed: 10 at first, a little more after every wave, 20 at most", () => {
+  assert.equal(speedFor(0), 10);
+  for (let i = 1; i <= 200; i++) {
+    assert.ok(Math.abs(speedFor(i) - speedFor(i - 1) - 0.05) < 1e-9, `wave ${i}`);
+  }
+  assert.equal(speedFor(200), 20);
   assert.equal(speedFor(5000), 20);
 });
 
 test("gap: 8 columns at first, 11 at the top speed", () => {
-  assert.equal(gapFor(8), 8);
+  assert.equal(gapFor(10), 8);
   assert.equal(gapFor(11.5), 9);
   assert.equal(gapFor(20), 11);
 });
@@ -108,8 +108,8 @@ test("with gas held all along, a careful player gets past the top speed", () => 
   }
 });
 
-test("moves 8 columns in the first second, 10 with gas", () => {
-  for (const [gas, columns] of [[false, 8], [true, 10]]) {
+test("moves 10 columns in the first second, 13 with gas", () => {
+  for (const [gas, columns] of [[false, 10], [true, 13]]) {
     const rules = create();
     for (let i = 0; i < 60; i++) rules.update(DT, gas);
     assert.equal(rules.distance, columns);
@@ -163,13 +163,14 @@ test("after a crash nothing moves or scores", () => {
 
 test("a wave gives 10 points when its last column is behind the dino", () => {
   const rules = create();
+  for (let i = 0; i < 120; i++) rules.update(DT, false); // past the gas grace
   place(rules, 1, [0]);
-  rules.update(1 / 8, false);
+  rules.update(1 / 10, false);
   assert.equal(rules.score, 0);
-  rules.update(1 / 8, false);
+  rules.update(1 / 10, false);
   assert.equal(rules.score, 10);
   assert.equal(rules.passed, 1);
-  rules.update(1 / 8, false);
+  rules.update(1 / 10, false);
   assert.equal(rules.score, 10);
 });
 
@@ -189,7 +190,6 @@ function pointsWithGas(gas) {
 test("15 points only if gas was held for the whole wave", () => {
   assert.deepEqual(pointsWithGas(() => true), [15, 15]);
   assert.deepEqual(pointsWithGas(() => false), [10, 10]);
-  assert.deepEqual(pointsWithGas((r) => r.distance > 0), [10, 15]); // late start
   assert.deepEqual(pointsWithGas((r) => r.passed === 0), [15, 10]);
   let released = false;
   assert.deepEqual(pointsWithGas((r) => {
@@ -199,6 +199,15 @@ test("15 points only if gas was held for the whole wave", () => {
     }
     return true;
   }), [15, 10]); // one step is enough to lose it
+});
+
+test("the first wave forgives 1 second without gas at the start", () => {
+  const startingAfter = (steps) => {
+    let step = 0;
+    return pointsWithGas(() => step++ >= steps);
+  };
+  assert.deepEqual(startingAfter(60), [15, 15]);
+  assert.deepEqual(startingAfter(61), [10, 15]);
 });
 
 test("close call: leaving a lane with 3 or fewer free columns ahead", () => {
@@ -256,9 +265,9 @@ test("game: right and action are gas, left is not", () => {
     game.draw(g, THEMES.light);
     return Math.min(...obstacleColumns(g));
   };
-  assert.equal(columnsWith("left"), 28);
-  assert.equal(columnsWith("right"), 26);
-  assert.equal(columnsWith("action"), 26);
+  assert.equal(columnsWith("left"), 26);
+  assert.equal(columnsWith("right"), 23);
+  assert.equal(columnsWith("action"), 23);
 });
 
 test("game: a crash blinks the dino 3 times, then the game is over", () => {

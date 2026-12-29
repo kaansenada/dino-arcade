@@ -5,8 +5,7 @@ const DINO_FRONT = config.DINO_COLUMN + config.LENGTH - 1;
 
 // Speed while wave number `index` is the next one to pass.
 export function speedFor(index) {
-  const gained = Math.floor(index / config.SPEED_EVERY) * config.SPEED_GAIN;
-  return Math.min(config.MAX_SPEED, config.START_SPEED + gained);
+  return Math.min(config.MAX_SPEED, config.START_SPEED + index * config.SPEED_GAIN);
 }
 
 export function gapFor(speed) {
@@ -24,6 +23,7 @@ export class RaceRules {
   #rng;
   #onCloseCall;
   #progress = 0; // part of the next column that has passed
+  #time = 0; // seconds
   #fullGas = true; // gas has been down since the last wave was passed
   #onlyOpen = null; // the single open lane of the newest wave
   #onlyOpenCount = 0;
@@ -56,7 +56,8 @@ export class RaceRules {
 
   update(dt, gas) {
     if (this.crashed) return;
-    if (!gas) this.#fullGas = false;
+    this.#time += dt;
+    if (!gas && this.#time > config.GAS_GRACE + EPSILON) this.#fullGas = false;
     this.#progress += dt * this.speed * (gas ? config.GAS : 1);
     // Column by column, so that no speed can jump through an obstacle.
     while (this.#progress >= 1 - EPSILON && !this.crashed) {

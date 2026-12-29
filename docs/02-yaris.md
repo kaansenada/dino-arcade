@@ -49,14 +49,14 @@ Eski "Tetris çakması" el konsollarındaki araba oyunu. Araba yerine dino koşa
 | Dalga geçme, dalga boyunca gaz basılıyken | 15 |
 | Kıl payı | +5 |
 
-**Gaz puanı:** 15 puan için gaz, bir önceki dalga geçildiği andan bu dalga geçilene kadar hiç bırakılmamalıdır. İlk dalgada oyunun başından itibaren sayılır. Yoksa dalga 10 puandır. Böylece son anda kısa bir basışla risksiz puan alınamaz.
+**Gaz puanı:** 15 puan için gaz, bir önceki dalga geçildiği andan bu dalga geçilene kadar hiç bırakılmamalıdır. İlk dalgada oyunun 1. saniyesinden itibaren sayılır, oyuncunun gaza basmaya vakti olur (karar verildi). Yoksa dalga 10 puandır. Böylece son anda kısa bir basışla risksiz puan alınamaz.
 
 **Kıl payı (karar verildi):** Oyuncunun bulunduğu şeritteki engel 3 sütun veya daha yakınken şerit değiştirip kurtulması. Her dalgada en fazla bir kez sayılır. Uzaklık, dino ile engel arasındaki boş sütun sayısıdır; puan, o dalganın açık şeridine geçildiği anda verilir. HUD'un altında "Kıl payı +5" bildirimi çıkar **(öneri)**.
 
 ## Zorluk
 
-- Başlangıç: saniyede 8 sütun.
-- Her 10 dalgada +0,5.
+- Başlangıç: saniyede 10 sütun (karar verildi).
+- Her dalgada +0,05: hız basamaksız, azar azar artar (karar verildi). Tavana 200. dalgada ulaşılır.
 - Tavan: saniyede 20 sütun (gazla 26). Engeller uzaktan göründüğü için kolay gelirse oynayarak artırılır.
 
 ## Görünüm
