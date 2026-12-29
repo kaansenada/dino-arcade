@@ -23,10 +23,3 @@ test("144 Hz for 10 s runs about 600 steps", () => {
   for (let i = 0; i < 1440; i++) n += t.advance(1 / 144);
   assert.ok(Math.abs(n - 600) <= 1);
 });
-
-test("reset drops leftover time", () => {
-  const s = createStepper();
-  s.advance(1 / 120);
-  s.reset();
-  assert.equal(s.advance(1 / 120), 0);
-});

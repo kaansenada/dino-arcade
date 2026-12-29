@@ -12,5 +12,4 @@ export const strings = {
   online: "Bağlantı geldi",
   returnHint: "Enter: siteye dön",
   recordPrefix: "R",
-  demoNotice: "Deneme",
 };

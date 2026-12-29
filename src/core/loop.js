@@ -11,8 +11,5 @@ export function createStepper() {
       pending -= steps * STEP;
       return steps;
     },
-    reset() {
-      pending = 0;
-    },
   };
 }
