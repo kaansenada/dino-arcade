@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test",
-    "lint": "node tools/lint-comments.js"
+    "lint": "node tools/lint-comments.js",
+    "package": "git archive --format=zip -o dino-arcade.zip HEAD manifest.json background.js index.html style.css src LICENSE"
   }
 }

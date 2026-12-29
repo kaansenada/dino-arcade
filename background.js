@@ -10,3 +10,4 @@ const redirect = createRedirect({
 chrome.webNavigation.onBeforeNavigate.addListener(redirect.navigationStarted);
 chrome.webNavigation.onCommitted.addListener(redirect.navigationCommitted);
 chrome.webNavigation.onErrorOccurred.addListener(redirect.navigationFailed);
+chrome.action.onClicked.addListener(() => chrome.tabs.create({ url: "index.html" }));

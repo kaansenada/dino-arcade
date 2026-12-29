@@ -140,6 +140,7 @@ Chrome, eklentilerin kendi hata sayfasına müdahalesine izin vermez. Bu yüzden
 - **Oyun başlatılmamış sekmeler (karar verildi):** O sekmede hiç oyun başlatılmadıysa, internet gelince sayfa kendiliğinden gidilmek istenen adrese döner. Bir kez oyun başlatıldıysa, menüye dönülmüş olsa bile yalnızca "Bağlantı geldi" yazısı çıkar.
 - **İnternetin geldiğini anlama (öneri):** `online` olayı yalnızca ağa bağlanıldığını gösterir. Bu yüzden yukarıdaki bağlantı denetimi başarılı olunca internet gelmiş sayılır. Denetim, dönülecek adres varken sayfa açılınca, `online` olayında ve 15 saniyede bir yapılır.
 - Oyun bitince skor kutusuna "Enter: siteye dön" satırı eklenir. Enter oyun sürerken çalışmaz. Dönülecek adres yoksa uyarı da satır da görünmez.
+- **Araç çubuğu düğmesi (karar verildi):** Düğme, internet varken de menüyü yeni sekmede açar. Ek izin gerekmez. Dönülecek adres olmadığı için bağlantı denetimi yapılmaz ve "Bağlantı geldi" çıkmaz. Yalnızca kullanıcı tıklayınca açıldığı için "internet varken araya girmez" kuralı bozulmaz. İkon gelene kadar Chrome adın baş harfini gösterir.
 
 **Bilinen sınır:** Yarıda kalan form gönderimi geri gelmez, yalnızca adres açılır.
 
@@ -199,6 +200,7 @@ export class SnakeGame {
 - `index.html?game=snake` doğrudan oyunu açar.
 - Kurallar `node --test` ile test edilir.
 - Eklenti denemesi: `chrome://extensions` > Geliştirici modu > Paketlenmemiş öğe yükle, sonra bilgisayarın internetini kapat. DevTools'un "Offline" seçeneği aynı şey olmayabilir, son denemeyi gerçek kesintiyle yap.
+- `npm run package`, commit edilmiş dosyalardan `dino-arcade.zip` üretir. İçinde yalnızca eklentinin çalışması için gerekenler ve lisans bulunur.
 
 ## 12. Yapım sırası
 

@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "İnternet kopunca üç küçük dino oyunu.",
   "permissions": ["webNavigation"],
+  "action": { "default_title": "Dino Arcade" },
   "background": {
     "service_worker": "background.js",
     "type": "module"
