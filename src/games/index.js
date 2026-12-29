@@ -1,9 +1,9 @@
-import { createDemo } from "./demo/demo.js";
 import * as snake from "./snake/snake.js";
 import * as race from "./race/race.js";
+import * as climb from "./climb/climb.js";
 
 export const games = [
   { meta: snake.meta, Game: snake.SnakeGame },
   { meta: race.meta, Game: race.RaceGame },
-  createDemo({ id: "demo-climb", title: "Tırman" }),
+  { meta: climb.meta, Game: climb.ClimbGame },
 ];

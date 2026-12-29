@@ -79,6 +79,6 @@ test("the game list has the three games in order", () => {
   assert.deepEqual(games.map(({ meta }) => meta), [
     { id: "snake", title: "Yılan" },
     { id: "race", title: "Yarış", view: { width: 720, height: 320, fill: true } },
-    { id: "demo-climb", title: "Tırman" },
+    { id: "climb", title: "Tırman" },
   ]);
 });

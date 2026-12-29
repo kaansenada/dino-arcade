@@ -64,7 +64,7 @@ Bu değerlerle duran dino yaklaşık 63 px (1 kat), tam hızda koşan yaklaşık
 
 ## Kamera ve bitiş
 
-- Kamera yalnızca yukarı gider. 5. kata kadar kendiliğinden kaymaz.
+- Kamera yalnızca yukarı gider. Kendiliğinden kayma 5. kata ilk basışta veya ilk kombo puanı eklenince başlar, hangisi önce olursa (karar verildi). Böylece başlangıçta risksiz kombo toplanamaz.
 - Sonra saniyede 30 px ile kayar, her 20 saniyede +5, tavan 80 px/s.
 - **Dinlenme katı (karar verildi):** Dino her 100. kata ilk kez bastığında kendiliğinden kayma durur ve dino başka bir kata basana kadar başlamaz. Süre sınırı yoktur. Aynı kata geri düşmek kaymayı başlatmaz. Kayma hızının artış sayacı da bu sırada durur, kayma kaldığı hızdan sürer. Kombo süresi işlemeye devam eder.
 - Dino ekranın üst %40'ına girerse kamera onu yakalar.
@@ -86,13 +86,13 @@ Bu değerlerle duran dino yaklaşık 63 px (1 kat), tam hızda koşan yaklaşık
 
 ## Kabul listesi
 
-- [ ] 10.000 katlık üretimde yatay aralık hiçbir yerde 60 px'i aşmıyor, hareketli platformların uç konumları dahil
-- [ ] 50. kattan önce özel platform yok, hiçbir yerde iki özel platform art arda gelmiyor
-- [ ] Kırılan platform düşüyor ve süresi dolunca geri geliyor
-- [ ] Testte duran dino 1 kat çıkabiliyor, tam hızda koşan 3 kat çıkabiliyor
-- [ ] Hızlı düşüşte platformun içinden geçilmiyor
-- [ ] Aynı kata tekrar basmak puan vermiyor
-- [ ] Kombo puanı bir kez ekleniyor, oyun biterken kaybolmuyor
-- [ ] Kamera hiç aşağı inmiyor ve hız tavanı aşılmıyor
-- [ ] 100. katta kayma duruyor, yerinde zıplayınca başlamıyor, başka kata basınca aynı hızla sürüyor
+- [x] 10.000 katlık üretimde yatay aralık hiçbir yerde 60 px'i aşmıyor, hareketli platformların uç konumları dahil
+- [x] 50. kattan önce özel platform yok, hiçbir yerde iki özel platform art arda gelmiyor
+- [x] Kırılan platform düşüyor ve süresi dolunca geri geliyor
+- [x] Testte duran dino 1 kat çıkabiliyor, tam hızda koşan 3 kat çıkabiliyor
+- [x] Hızlı düşüşte platformun içinden geçilmiyor
+- [x] Aynı kata tekrar basmak puan vermiyor
+- [x] Kombo puanı bir kez ekleniyor, oyun biterken kaybolmuyor
+- [x] Kamera hiç aşağı inmiyor ve hız tavanı aşılmıyor
+- [x] 100. katta kayma duruyor, yerinde zıplayınca başlamıyor, başka kata basınca aynı hızla sürüyor
 - [ ] Elle deneme: hızlanma, duvardan sekme ve kombo akıcı hissettiriyor
