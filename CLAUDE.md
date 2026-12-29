@@ -25,3 +25,9 @@ Diğer oyunların dokümanlarını okuma, gerekmez.
 - Harici kütüphane, resim, font veya ses dosyası ekleme.
 - Oyun kuralları çizimden ayrı durur ve `node --test` ile test edilir.
 - Bir karar değişirse aynı commit'te ilgili dokümanı da güncelle.
+
+## Çalışma şekli
+
+- Ana konuşma koordinatördür, kodu kendisi yazmaz. İşi görevlere böler, planı onaya sunar, sonra her görevi ayrı bir subagent'a verir.
+- Subagent'a yalnızca kendi görevi için gerekenler verilir: ne yapacağı, hangi dosyalara dokunacağı, hangi dokümanı okuyacağı ve işin ne zaman bitmiş sayılacağı.
+- Koordinatör her görevin sonucunu, değişiklikleri okuyup testleri çalıştırarak kontrol eder. Sorun varsa subagent'a düzelttirir, sonra sıradaki göreve geçer.
