@@ -2,6 +2,8 @@
 
 İnternet kopunca Chrome'un dinozor sayfası yerine üç küçük oyun sunan bir Chrome eklentisi. Bağlantı gelince gitmek istediğin siteye dönebilirsin.
 
+Claude Code kullanarak agent yönetimi, token optimizasyonu gibi konularda pratik yapmak, model hatalarını ölçmek ve biraz da eğlenmek için yaptığım basit bir çalışma.
+
 İnternet varken de oynayabilirsin: araç çubuğundaki Dino Arcade düğmesine tıklayınca oyun menüsü yeni sekmede açılır.
 
 ## Oyunlar
