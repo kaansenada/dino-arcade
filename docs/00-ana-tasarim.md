@@ -78,7 +78,7 @@ Temel kareler (16x16): duruş, koşu 1, koşu 2, zıplama, çarpma. Oyuna özel 
 ## 5. Ekran ve HUD
 
 - Mantıksal tuval **320x432**: üstte 32 px HUD, altta **320x400** oyun alanı.
-- Pencereye sığan en büyük tam kata ölçeklenir (en az 1x), pikseller keskin kalır.
+- Pencereye sığan en büyük tam kata ölçeklenir (en az 1x), pikseller keskin kalır. Hesap ekranın fiziksel pikseliyle yapılır, böylece Windows'ta %125 ölçekte oyun küçük kalmaz.
 - Oyunlar yalnızca kendi oyun alanını çizer, HUD'a dokunmaz.
 - **Tam pencere (karar verildi):** Bir oyun `meta.view` ile kendi alan boyunu ve tam pencere istediğini bildirebilir. Yalnızca Yarış kullanır (720x320, bkz. `02-yaris.md`). HUD o zaman pencerenin üst kenarında durur. Ölçek, 20 px'lik blok ekranda tam piksele denk gelecek şekilde seçilir. Menü, Yılan ve Tırman sabit alanda kalır.
 
