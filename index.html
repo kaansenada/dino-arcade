@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dino Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="field"></canvas>
+
+  <main id="menu" hidden>
+    <h1 id="menu-title"></h1>
+    <div id="cards"></div>
+    <p id="menu-hint"></p>
+  </main>
+
+  <header id="hud">
+    <button id="return" type="button" tabindex="-1" hidden></button>
+    <p id="scores"><span id="record"></span> <span id="score"></span></p>
+  </header>
+  <p id="notice" hidden></p>
+
+  <section id="box" role="status" hidden>
+    <h2 id="box-title"></h2>
+    <p id="box-score"></p>
+    <p id="box-result"></p>
+    <p id="box-hint"></p>
+    <p id="box-return"></p>
+  </section>
+  <p id="count" hidden></p>
+</body>
+</html>

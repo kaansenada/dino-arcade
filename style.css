@@ -1,0 +1,154 @@
+/* --u is one game pixel; main.js sets it and the --hud / --area rectangles. */
+:root {
+  --background: #ffffff;
+  --ink: #535353;
+  --muted: #b0b0b0;
+  --u: 1px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #202124;
+    --ink: #d0d0d0;
+    --muted: #6b6b6b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--ink);
+  font: calc(12 * var(--u)) / 1.4 monospace;
+  user-select: none;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+h1, h2 {
+  font-size: calc(16 * var(--u));
+  font-weight: normal;
+}
+
+#field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#hud {
+  position: absolute;
+  left: var(--hud-x);
+  top: var(--hud-y);
+  width: var(--hud-w);
+  height: var(--hud-h);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(8 * var(--u));
+  white-space: nowrap;
+}
+
+#scores {
+  margin-left: auto;
+}
+
+#record {
+  color: var(--muted);
+  margin-right: 1ch;
+}
+
+#score.blink {
+  animation: blink 0.25s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+#return {
+  text-decoration: underline;
+}
+
+#notice {
+  position: absolute;
+  right: calc(var(--hud-right) + 8 * var(--u));
+  top: calc(var(--hud-y) + var(--hud-h));
+}
+
+#menu, #box, #count {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--area-y) + var(--area-h) / 2);
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+#menu {
+  width: calc(304 * var(--u));
+}
+
+#cards {
+  display: flex;
+  gap: calc(8 * var(--u));
+  margin: calc(20 * var(--u)) 0;
+}
+
+.card {
+  flex: 1;
+  padding: calc(10 * var(--u)) 0;
+  border: calc(1 * var(--u)) solid var(--muted);
+  /* The thicker selected border must not move the content. */
+  outline: calc(2 * var(--u)) solid transparent;
+}
+
+.card[aria-current="true"] {
+  border-color: var(--ink);
+  outline-color: var(--ink);
+}
+
+.card span {
+  display: block;
+}
+
+.card .art {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  margin: 0 auto calc(8 * var(--u));
+  border: calc(1 * var(--u)) solid var(--ink);
+}
+
+#box {
+  min-width: calc(220 * var(--u));
+  padding: calc(14 * var(--u));
+  background: var(--background);
+  border: calc(2 * var(--u)) solid var(--ink);
+}
+
+#box p:empty {
+  display: none;
+}
+
+#box-score, #count {
+  font-size: calc(32 * var(--u));
+}
+
+#box-hint {
+  margin-top: calc(8 * var(--u));
+}
