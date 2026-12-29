@@ -1,0 +1,26 @@
+# Dino Arcade: agent rehberi
+
+İnternet kopunca Chrome'un dinozor sayfası yerine 3 küçük oyun sunan Chrome eklentisi.
+
+## Hangi dokümanı okumalısın?
+
+Önce her zaman `docs/00-ana-tasarim.md`. Sonra yalnızca üzerinde çalıştığın oyunun dokümanı:
+
+| İş | Ek doküman |
+|---|---|
+| İskelet, menü, HUD, skor, eklenti kısmı | yok |
+| Yılan | `docs/01-yilan.md` |
+| Yarış | `docs/02-yaris.md` |
+| Tırman | `docs/03-tirman.md` |
+
+Diğer oyunların dokümanlarını okuma, gerekmez.
+
+## Kurallar
+
+- Açık bir tasarım kararını tek başına verme. Önerini seçenekleriyle sun, onay bekle. Açık kararlar ana dokümanın 13. bölümündedir.
+- Karakter tasarlama. Çizimleri proje sahibi verecek, gelene kadar boş kutu kullan.
+- Bir oyun üzerinde çalışırken yalnızca `src/games/<oyun>/`, `test/<oyun>.test.js` ve `src/games/index.js` içindeki kendi kayıt satırın değişir.
+- `src/core/` içinde değişiklik gerekiyorsa önce kullanıcıya nedenini söyle ve onay al.
+- Harici kütüphane, resim, font veya ses dosyası ekleme.
+- Oyun kuralları çizimden ayrı durur ve `node --test` ile test edilir.
+- Bir karar değişirse aynı commit'te ilgili dokümanı da güncelle.
