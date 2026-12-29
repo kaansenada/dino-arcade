@@ -210,7 +210,7 @@ Her adım ayrı branch ve ayrı Claude Code oturumu. Her adımın sonunda çalı
 |---|---|---|
 | 1 | İskelet (tamamlandı, gerçek kesintiyle denendi) | İnternet kapalıyken menü açılır, deneme oyunu oynanır, rekor saklanır, bağlantı gelince siteye dönülür |
 | 2 | Yılan (oynanabilir, çizimler bekleniyor) | `01-yilan.md` kabul listesi |
-| 3 | Yarış | `02-yaris.md` kabul listesi |
+| 3 | Yarış (oynanabilir, çizimler bekleniyor) | `02-yaris.md` kabul listesi |
 | 4 | Tırman | `03-tirman.md` kabul listesi |
 | 5 | Rötuş | Koyu mod, kutlama, ikon ve README tamam, üç oyun birlikte denendi |
 

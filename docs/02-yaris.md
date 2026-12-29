@@ -2,7 +2,7 @@
 
 Önce `00-ana-tasarim.md`. Klasör: `src/games/race/`, id: `race`.
 
-> Durum: kurallar proje sahibiyle gözden geçirildi. **(öneri)** yazanlar başlangıç için kabul edildi, oynayarak ayarlanır. Karakter çizimlerini proje sahibi verecek.
+> Durum: oynanabilir. Dino boş kutu, engeller düz bloktur; koşu kareleri ve engel çeşitleri çizimlerle eklenecek. Kurallar proje sahibiyle gözden geçirildi. **(öneri)** yazanlar başlangıç için kabul edildi, oynayarak ayarlanır. Karakter çizimlerini proje sahibi verecek.
 
 ## Fikir
 
@@ -51,7 +51,7 @@ Eski "Tetris çakması" el konsollarındaki araba oyunu. Araba yerine dino koşa
 
 **Gaz puanı:** 15 puan için gaz, bir önceki dalga geçildiği andan bu dalga geçilene kadar hiç bırakılmamalıdır. İlk dalgada oyunun başından itibaren sayılır. Yoksa dalga 10 puandır. Böylece son anda kısa bir basışla risksiz puan alınamaz.
 
-**Kıl payı (karar verildi):** Oyuncunun bulunduğu şeritteki engel 3 sütun veya daha yakınken şerit değiştirip kurtulması. Her dalgada en fazla bir kez sayılır. HUD'un altında "Kıl payı +5" bildirimi çıkar **(öneri)**.
+**Kıl payı (karar verildi):** Oyuncunun bulunduğu şeritteki engel 3 sütun veya daha yakınken şerit değiştirip kurtulması. Her dalgada en fazla bir kez sayılır. Uzaklık, dino ile engel arasındaki boş sütun sayısıdır; puan, o dalganın açık şeridine geçildiği anda verilir. HUD'un altında "Kıl payı +5" bildirimi çıkar **(öneri)**.
 
 ## Zorluk
 
@@ -69,11 +69,11 @@ Eski "Tetris çakması" el konsollarındaki araba oyunu. Araba yerine dino koşa
 
 ## Kabul listesi
 
-- [ ] 10.000 dalgalık üretimde her dalgada açık şerit var ve aralık kuralı tutuyor
-- [ ] Tavan hızda gazla bile iki şerit değiştirmek için en az 0,25 saniye var
-- [ ] Tuşu basılı tutmak tek şerit kaydırır
-- [ ] Kıl payı aynı dalgada iki kez sayılmaz
-- [ ] Gaz dalga boyunca basılı değilse dalga 10 puan verir, basılıysa 15
-- [ ] Yan şeritteki engele kayınca çarpışma algılanır
-- [ ] Yüksek hızda engelin içinden geçilmez
-- [ ] Dar, geniş ve çok geniş pencerede ekran dolar, engeller aynı uzaklıkta belirir
+- [x] 10.000 dalgalık üretimde her dalgada açık şerit var ve aralık kuralı tutuyor
+- [x] Tavan hızda gazla bile iki şerit değiştirmek için en az 0,25 saniye var
+- [x] Tuşu basılı tutmak tek şerit kaydırır
+- [x] Kıl payı aynı dalgada iki kez sayılmaz
+- [x] Gaz dalga boyunca basılı değilse dalga 10 puan verir, basılıysa 15
+- [x] Yan şeritteki engele kayınca çarpışma algılanır
+- [x] Yüksek hızda engelin içinden geçilmez
+- [x] Dar, geniş ve çok geniş pencerede ekran dolar, engeller aynı uzaklıkta belirir
