@@ -132,12 +132,13 @@ Chrome, eklentilerin kendi hata sayfasına müdahalesine izin vermez. Bu yüzden
   - `frameId === 0` (sayfanın kendisi, içindeki çerçeve değil)
   - adres `http` veya `https`
 - Arka plandaki sekmeler de dahildir, Chrome'un oyunu orada da çıkar (karar verildi).
-- **Bağlantı denetimi (öneri):** Yanlış yazılan adres de `ERR_NAME_NOT_RESOLVED` verir. Ayırmak için bilinen bir adrese küçük bir istek atılır. İstek başarılıysa internet vardır, oyun açılmaz. İstekte gidilmek istenen adres veya kullanıcı verisi bulunmaz. Chrome'un kendi denetiminin sonucu eklentilere açık olmadığı için bu yaklaşık bir eşdeğerdir, 1. adımda gerçek kesintiyle denenir.
+- **Bağlantı denetimi (öneri):** Yanlış yazılan adres de `ERR_NAME_NOT_RESOLVED` verir. Ayırmak için bilinen bir adrese küçük bir istek atılır. İstek başarılıysa internet vardır, oyun açılmaz. İstekte gidilmek istenen adres veya kullanıcı verisi bulunmaz. Chrome'un kendi denetiminin sonucu eklentilere açık olmadığı için bu yaklaşık bir eşdeğerdir, 1. adımda gerçek kesintiyle denenir. İstek aynı anda iki adrese gider (`www.gstatic.com/generate_204` ve `cp.cloudflare.com/generate_204`), biri yanıt verirse internet vardır. 3 saniyede yanıt gelmezse yok sayılır.
+- Denetim sürerken kullanıcı başka bir adrese giderse oyun açılmaz. Chrome kendi hata sayfasını yaklaşık 1 saniye sonra kendiliğinden yeniler, bu yenileme denetimi iptal etmez.
 - Gidilmek istenen adres `?target=` ile taşınır, dışarı gönderilmez. Sayfa, dönmeden önce adresin `http/https` olduğunu tekrar denetler.
 - Oyun sayfası `web_accessible_resources` içine eklenmez, siteler onu açamaz.
 - **Bağlantı uyarısı (karar verildi):** `online` olayında HUD'un sol üstünde altı çizili "Bağlantı geldi" yazısı çıkar, tıklanınca siteye dönülür. Oyun kesilmez, oyun başlatılmış sekmede kendiliğinden yönlendirme yapılmaz. Yeniden koparsa yazı gizlenir.
 - **Oyun başlatılmamış sekmeler (karar verildi):** O sekmede hiç oyun başlatılmadıysa, internet gelince sayfa kendiliğinden gidilmek istenen adrese döner. Bir kez oyun başlatıldıysa, menüye dönülmüş olsa bile yalnızca "Bağlantı geldi" yazısı çıkar.
-- **İnternetin geldiğini anlama (öneri):** `online` olayı yalnızca ağa bağlanıldığını gösterir. Bu yüzden yukarıdaki bağlantı denetimi başarılı olunca internet gelmiş sayılır. Denetim `online` olayında ve dönülecek adres varken belirli aralıklarla yapılır.
+- **İnternetin geldiğini anlama (öneri):** `online` olayı yalnızca ağa bağlanıldığını gösterir. Bu yüzden yukarıdaki bağlantı denetimi başarılı olunca internet gelmiş sayılır. Denetim `online` olayında ve dönülecek adres varken 15 saniyede bir yapılır.
 - Oyun bitince skor kutusuna "Enter: siteye dön" satırı eklenir. Enter oyun sürerken çalışmaz. Dönülecek adres yoksa uyarı da satır da görünmez.
 
 **Bilinen sınır:** Yarıda kalan form gönderimi geri gelmez, yalnızca adres açılır.

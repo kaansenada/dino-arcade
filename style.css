@@ -42,7 +42,7 @@ button {
 }
 
 h1, h2 {
-  font-size: calc(16 * var(--u));
+  font-size: max(14px, calc(16 * var(--u)));
   font-weight: normal;
 }
 
@@ -124,6 +124,7 @@ h1, h2 {
 
 .card span {
   display: block;
+  white-space: nowrap;
 }
 
 .card .art {
