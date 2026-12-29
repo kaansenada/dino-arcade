@@ -76,9 +76,9 @@ test("draws the box at the center", () => {
   assert.deepEqual(boxes, [[144.5, 184.5, 31, 31]]);
 });
 
-test("the game list has the three test games in order", () => {
+test("the game list has the three games in order", () => {
   assert.deepEqual(games.map(({ meta }) => meta), [
-    { id: "demo-snake", title: "Yılan" },
+    { id: "snake", title: "Yılan" },
     { id: "demo-race", title: "Yarış", view: { width: 720, height: 320, fill: true } },
     { id: "demo-climb", title: "Tırman" },
   ]);

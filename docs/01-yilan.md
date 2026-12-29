@@ -32,7 +32,7 @@ Klasik yılan, ama yılan yerine tek sıra yürüyen küçük dinolardan oluşan
 | Olay | Puan | Etki |
 |---|---|---|
 | Meyve | 10 | Sürüye 1 dino katılır |
-| Bonus meyve | 50, saniyede 7 azalır, en az 10 | Sürüyü büyütmez |
+| Bonus meyve | 50, geçen her tam saniyede 7 azalır, en az 10 | Sürüyü büyütmez |
 | Alanı doldurma | 500 | Sürü 4 dinoya iner, oyun sürer |
 
 - Alanda her zaman 1 normal meyve bulunur, rastgele boş bir karede çıkar.
@@ -43,26 +43,27 @@ Klasik yılan, ama yılan yerine tek sıra yürüyen küçük dinolardan oluşan
 
 ## Zorluk
 
-- Başlangıç: saniyede 7 kare.
-- Her 5 meyvede +0,25.
-- Tavan: saniyede 14 kare.
+- Başlangıç: saniyede 4 kare (7 ve 5 hızlı geldi, oynayarak düşürüldü).
+- Her meyvede +0,06, böylece hız sıçramadan artar.
+- Tavan: saniyede 14 kare, 167 meyvede ulaşılır.
 
 ## Görünüm
 
 - Her dino kendi yürüdüğü yöne bakar. Dönüşte her biri köşeye gelince döner, özel köşe çizimi gerekmez.
-- Lider diğerlerinden kolayca ayırt edilir **(öneri)**. Meyveye 2 kare kala ağzı açılır.
+- Lider diğerlerinden kolayca ayırt edilir **(öneri)**. Meyveye veya bonusa 2 kare kala ağzı açılır (karşı kenardan geçiş de sayılır).
 - Dinolar karelerini neredeyse doldurur, aralarından geçilebilirmiş gibi görünmez **(öneri)**.
 - Yeni dino sıranın sonuna katılır.
+- Çizimler gelene kadar yer tutucular: lider dolu kutu, sürü boş kutu, meyve küçük dolu kutu, bonus iç içe kutu.
 - Izgara çizilmez. Kenarlar geçilebilir olduğu için düz çerçeve yerine ikincil renkte kesik çizgili çerçeve kullanılır **(öneri)**.
 
 ## Kabul listesi
 
-- [ ] Hızlı "yukarı, sola" basışı iki dönüş olarak işlenir
-- [ ] Hızlı çift dönüşle bile sürü kendi üstüne ters dönemez
-- [ ] Meyve hiçbir zaman sürünün üstünde çıkmaz
-- [ ] Dört kenarın her birinden çıkan lider karşı kenardan girer, oyun bitmez
-- [ ] Karşı kenardan girerken oradaki sürüye çarpmak oyunu bitirir
-- [ ] Son boş karede bonus varken normal meyve onun yerine çıkar
-- [ ] Boşalan kuyruk karesine girmek öldürmez
-- [ ] Alan dolunca oyun bitmez, skor korunur (testte küçük alanla denenir)
-- [ ] Hız tavanı aşılmaz
+- [x] Hızlı "yukarı, sola" basışı iki dönüş olarak işlenir
+- [x] Hızlı çift dönüşle bile sürü kendi üstüne ters dönemez
+- [x] Meyve hiçbir zaman sürünün üstünde çıkmaz
+- [x] Dört kenarın her birinden çıkan lider karşı kenardan girer, oyun bitmez
+- [x] Karşı kenardan girerken oradaki sürüye çarpmak oyunu bitirir
+- [x] Son boş karede bonus varken normal meyve onun yerine çıkar
+- [x] Boşalan kuyruk karesine girmek öldürmez
+- [x] Alan dolunca oyun bitmez, skor korunur (testte küçük alanla denenir)
+- [x] Hız tavanı aşılmaz
